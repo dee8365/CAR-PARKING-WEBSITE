@@ -2,7 +2,7 @@
 const home = document.getElementById("home");
 const login = document.getElementById("login");
 const dashboard = document.getElementById("dashboard");
-home.style.display = "none";
+
   login.style.display = "none";
   dashboard.style.display = "none";
 
