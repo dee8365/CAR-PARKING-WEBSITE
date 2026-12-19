@@ -4,7 +4,7 @@ const dashboard = document.getElementById("dashboard");
 
 login.style.display = "none";
 dashboard.style.display = "none";
-document.querySelector("#login").addEventListener('click ,()=> {
+document.querySelector(".btn btn-primary").addEventListener('click ,()=> {
      login.style.display = "block";                                        }
 
 const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{6,}$/;
