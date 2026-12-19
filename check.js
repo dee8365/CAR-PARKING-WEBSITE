@@ -47,11 +47,20 @@ const form = document.getElementById('parkForm');
 const tableBody = document.getElementById('carTableBody');
 
 let parkedCars = [];
+i=10;
+j=0;
 
 document.querySelector(".btn").addEventListener('click', () => {
     
     const carNumber = document.getElementById('carnumber').value;
     const ownerName = document.getElementById('ownername').value;
+  const totalSlotEl = document.getElementById("totalSlot");
+const parkedCountEl = document.getElementById("parked-count");
+i=i-1;
+j=j+1;
+totalSlotEl.textContent = i;
+parkedCountEl.textContent = j;
+
 
     if (parkedCars.length >= 10) {
         alert("Parking lot is full!");
