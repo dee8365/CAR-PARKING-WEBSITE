@@ -1,5 +1,11 @@
-login.style.display="none";
-dashboard.style.display ="none";
+
+const login = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+
+login.style.display = "none";
+dashboard.style.display = "none";
+Use code with caution.
+
 const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{6,}$/;
 const passwordInput = document.getElementById("password");
 if (passwordRegex.test(passwordInput)) {
