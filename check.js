@@ -1,5 +1,7 @@
 
-const home = document.getElementById("home");
+
+
+    const home = document.getElementById("home");
 const login = document.getElementById("login");
 const dashboard = document.getElementById("dashboard");
 
@@ -55,35 +57,3 @@ document.querySelector(".btn").addEventListener('click', () => {
     const carNumber = document.getElementById('carnumber').value;
     const ownerName = document.getElementById('ownername').value;
   
-
-
-    if (parkedCars.length >= 10) {
-        alert("Parking lot is full!");
-        return;
-    }
-
-    const newCar = {
-        carNumber: carNumber,
-        ownerName: ownerName,
-        entryTime: new Date().toLocaleTimeString()
-    };
-    parkedCars.push(newCar);
-
-    tableBody.innerHTML = '';
-
-    parkedCars.forEach((car, index) => {
-        const row = document.createElement('tr');
-
-        row.innerHTML = `
-            <td>${index + 1}</td>
-            <td>${car.carNumber}</td>
-            <td>${car.ownerName}</td>
-            <td>${car.entryTime}</td>
-            
-        `;
-
-        tableBody.appendChild(row);
-    });
-
-    form.reset();
-});
