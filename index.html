@@ -1,8 +1,9 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Car Parking System - Home</title>
+  <title>ParkEasy - Car Parking System</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -10,37 +11,115 @@
   <nav class="navbar">
     <div class="logo">ParkEasy</div>
     <div class="nav-links">
-      <a href="landing.html" class="active">Home</a>
-      <a href="login.html">Login</a>
-      <a href="dashboard.html">Dashboard</a>
+      <a href="#home" class="active">Home</a>
+      <a href="#login">Login</a>
+      <a href="#dashboard">Dashboard</a>
     </div>
   </nav>
 
   <div class="container">
-    <div class="card landing-card">
-      <h1>Simple Car Parking Management</h1>
-      <p>A basic solution to manage parked vehicles, track available slots, and update parking records effortlessly.</p>
-      
-      <div class="features-grid">
-        <div class="feature-box">
-          <h3>Secure Access</h3>
-          <p>Login system with password validation rules.</p>
+
+    <section id="home">
+      <div class="card landing-card">
+        <h1>Simple Car Parking Management</h1>
+        <p>A basic solution to manage parked vehicles, track available slots, and update parking records effortlessly.</p>
+        
+        <div class="features-grid">
+          <div class="feature-box">
+            <h3>Secure Access</h3>
+            <p>Login system with password validation rules.</p>
+          </div>
+          <div class="feature-box">
+            <h3>Live Slot Status</h3>
+            <p>Monitor total, occupied, and free parking spots.</p>
+          </div>
+          <div class="feature-box">
+            <h3>Vehicle List</h3>
+            <p>Easily view and remove parked vehicles in real time.</p>
+          </div>
         </div>
-        <div class="feature-box">
-          <h3>Live Slot Status</h3>
-          <p>Monitor total, occupied, and free parking spots.</p>
+
+        <div style="margin-top: 30px;">
+          <a href="#login" class="btn btn-primary">Go to Login</a>
         </div>
-        <div class="feature-box">
-          <h3>Vehicle List</h3>
-          <p>Easily view and remove parked vehicles in real time.</p>
+      </div>
+    </section>
+
+    <section id="login">
+      <div class="card form-card">
+        <h2>User Login</h2>
+        <p class="subtitle">Enter your credentials to access the parking dashboard.</p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter username" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password" required>
+            <div class="hint">Must contain at least 6 characters, 1 uppercase letter, and 1 number.</div>
+          </div>
+
+          <div id="errorMessage" class="error-msg"></div>
+
+          <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="dashboard">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-number" id="totalSlots">10</div>
+          <div class="stat-label">Total Slots</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="parkedCount">0</div>
+          <div class="stat-label">Parked Vehicles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="freeSlots">10</div>
+          <div class="stat-label">Available Slots</div>
         </div>
       </div>
 
-      <div style="margin-top: 30px;">
-        <a href="inp.html" class="btn btn-primary">Go to Login</a>
+      <div class="form-group">
+        <h3>Park a New Vehicle</h3>
+        <form id="parkForm" class="inline-form">
+          <div class="form-group">
+            <label for="carNumber">Car Number Plate</label>
+            <input type="text" id="carnumber" placeholder="e.g. WB-02-1234" required>
+          </div>
+          <div class="form-group">
+            <label for="ownerName">Owner Name</label>
+            <input type="text" id="ownername" placeholder="e.g. John Doe" required>
+          </div>
+          <button type="button" class="btn" style="align-self: flex-end;">Park Car</button>
+        </form>
+        <div id="parkError" class="error-msg"></div>
       </div>
-    </div>
+
+      <div class="card">
+        <h3>Parked Vehicles List</h3>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Slot #</th>
+              <th>Car Number</th>
+              <th>Owner Name</th>
+              <th>Entry Time</th>
+            </tr>
+          </thead>
+          <tbody id="carTableBody">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
   </div>
 
+  <script src="check.js"></script>
 </body>
 </html>
