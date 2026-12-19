@@ -1,3 +1,5 @@
+login.style.display="none";
+dashboard.style.display ="none";
 const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{6,}$/;
 const passwordInput = document.getElementById("password");
 if (passwordRegex.test(passwordInput)) {
