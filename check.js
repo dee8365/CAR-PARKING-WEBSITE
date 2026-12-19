@@ -54,8 +54,8 @@ document.querySelector(".btn").addEventListener('click', () => {
     
     const carNumber = document.getElementById('carnumber').value;
     const ownerName = document.getElementById('ownername').value;
-  const totalSlotEl = document.getElementById("totalSlot");
-const parkedCountEl = document.getElementById("parked-count");
+  const totalSlotEl = document.querySelector("stat-label");
+const parkedCountEl = document.getElementById("stat-number");
 i=i-1;
 j=j+1;
 totalSlotEl.textContent = i;
